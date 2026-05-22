@@ -1,3 +1,3 @@
 # AI coding tools — verify package names before first run
 @anthropic-ai/claude-code
-opencode
+opencode-ai

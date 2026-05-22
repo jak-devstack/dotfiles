@@ -17,6 +17,7 @@ unzip
 build-essential
 ca-certificates
 gnupg
+git
 
 # GitHub CLI (for gh copilot extension)
 gh

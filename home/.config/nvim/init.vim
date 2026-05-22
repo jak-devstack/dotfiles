@@ -36,7 +36,11 @@ set mouse=a
 
 " --- Colors ---
 set termguicolors
-colorscheme desert
+try
+  colorscheme desert
+catch
+  colorscheme default
+endtry
 
 " --- Key mappings ---
 let mapleader = " "

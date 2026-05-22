@@ -13,7 +13,7 @@ wsl --install -d Ubuntu-24.04
 
 **Step 2 — Clone repo (inside WSL, to Linux filesystem):**
 ```bash
-git clone https://github.com/jak/dotfiles ~/dotfiles
+git clone https://github.com/jak-devstack/dotfiles ~/dotfiles
 ```
 
 **Step 3 — Copy WSL configs and restart:**
@@ -22,8 +22,8 @@ git clone https://github.com/jak/dotfiles ~/dotfiles
 sudo cp ~/dotfiles/wsl/wsl.conf /etc/wsl.conf
 ```
 ```powershell
-# In Windows PowerShell — copy .wslconfig to Windows user profile:
-Copy-Item C:\path\to\dotfiles\wsl\.wslconfig $env:USERPROFILE\.wslconfig
+# In Windows — copy .wslconfig to Windows user profile:
+Copy-Item "\\wsl`$\Ubuntu-24.04\home\jak\dotfiles\wsl\.wslconfig" $env:USERPROFILE\.wslconfig
 wsl --shutdown
 ```
 
@@ -37,8 +37,12 @@ cd ~/dotfiles
 
 **Step 5 — Per-machine setup:**
 ```bash
-git config --global user.name "Jak"
-git config --global user.email "your@email.com"
+# Git identity — write directly to ~/.gitconfig.local (gitignored, not tracked)
+cat >> ~/.gitconfig.local << 'EOF'
+[user]
+    name = Jak
+    email = your@email.com
+EOF
 ssh-keygen -t ed25519 -C "machine-name"
 cat ~/.ssh/id_ed25519.pub   # add to GitHub → Settings → SSH Keys
 gh auth login

@@ -37,6 +37,9 @@ alias di='docker images'
 alias vi='nvim'
 alias vim='nvim'
 alias fd='fdfind'
+alias l='ls -CF --color=auto'
+alias drm='docker rm'
+alias drmi='docker rmi'
 
 # --- Environment ---
 export EDITOR=nvim

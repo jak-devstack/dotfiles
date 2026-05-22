@@ -1,6 +1,7 @@
 # Machine-local shell overrides — never commit
 .zshrc.local
 .bashrc.local
+.gitconfig.local
 
 # Backup files created by bootstrap
 *.bak

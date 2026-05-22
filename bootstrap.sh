@@ -92,7 +92,7 @@ mkdir -p "$HOME/.local/share/nvim/undo"
 echo "==> Setting default shell to zsh..."
 ZSH_PATH="$(command -v zsh)"
 if [ "$SHELL" != "$ZSH_PATH" ]; then
-    chsh -s "$ZSH_PATH"
+    sudo chsh -s "$ZSH_PATH" "$USER"
     echo "  [ok] zsh set as default shell"
 else
     echo "  [skip] zsh already default"
@@ -102,7 +102,7 @@ fi
 # Done
 # ---------------------------------------------------------------------------
 echo ""
-echo "✓ Bootstrap complete."
+echo "Bootstrap complete."
 echo ""
 echo "Manual steps still required:"
 echo "  1. git config --global user.name 'Your Name'"

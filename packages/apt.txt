@@ -1,0 +1,22 @@
+# Shell
+zsh
+
+# Editor & terminal
+neovim
+tmux
+xclip
+
+# Search & utils
+fzf
+fd-find
+ripgrep
+jq
+curl
+wget
+unzip
+build-essential
+ca-certificates
+gnupg
+
+# GitHub CLI (for gh copilot extension)
+gh

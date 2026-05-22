@@ -1,0 +1,37 @@
+# ~/.gitconfig
+# After bootstrap: set user.name and user.email manually
+
+[user]
+    name  = Jak          # TODO: set per machine
+    email = jak@example.com  # TODO: set per machine
+
+[core]
+    editor     = nvim
+    autocrlf   = input
+    pager      = less -FRX
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = false
+
+[push]
+    autoSetupRemote = true
+
+[alias]
+    st   = status
+    co   = checkout
+    br   = branch
+    lg   = log --oneline --graph --decorate --all
+    undo = reset --soft HEAD~1
+    wip  = !git add -A && git commit -m 'wip'
+
+[color]
+    ui = auto
+
+[diff]
+    colorMoved = default
+
+[merge]
+    conflictstyle = diff3

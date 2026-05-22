@@ -10,7 +10,7 @@ NVM_VERSION="${NVM_VERSION:-v0.40.1}"
 # 1. apt packages
 # ---------------------------------------------------------------------------
 echo "==> Adding GitHub CLI apt repo..."
-if ! apt-cache show gh &>/dev/null; then
+if [ ! -f /etc/apt/sources.list.d/github-cli.list ]; then
     curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
         | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
     sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg
@@ -34,8 +34,10 @@ if [ ! -d "$HOME/.nvm" ]; then
 fi
 
 export NVM_DIR="$HOME/.nvm"
+set +u  # nvm.sh is not nounset-safe
 # shellcheck source=/dev/null
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+set -u
 
 echo "==> Installing Node.js LTS..."
 nvm install --lts
@@ -88,8 +90,9 @@ mkdir -p "$HOME/.local/share/nvim/undo"
 # 6. Default shell
 # ---------------------------------------------------------------------------
 echo "==> Setting default shell to zsh..."
-if [ "$SHELL" != "$(which zsh)" ]; then
-    chsh -s "$(which zsh)"
+ZSH_PATH="$(command -v zsh)"
+if [ "$SHELL" != "$ZSH_PATH" ]; then
+    chsh -s "$ZSH_PATH"
     echo "  [ok] zsh set as default shell"
 else
     echo "  [skip] zsh already default"

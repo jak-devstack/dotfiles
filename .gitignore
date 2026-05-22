@@ -1,0 +1,10 @@
+# Machine-local shell overrides — never commit
+.zshrc.local
+.bashrc.local
+
+# Backup files created by bootstrap
+*.bak
+
+# OS noise
+.DS_Store
+Thumbs.db
